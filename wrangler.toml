@@ -1,0 +1,22 @@
+name = "thai2d-intelligence"
+main = "worker/index.ts"
+compatibility_date = "2026-12-25"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "thai2d-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["*/15 1-10 * * 1-5"]
+
+[vars]
+# Keep DEMO_MODE=true until you have an approved, working source for SET data.
+DEMO_MODE = "true"
